@@ -1,0 +1,112 @@
+# etiket|kaynak|yeniden yazım   (= anlam aynı, =m aynı ve ek/ses değişimi, ! anlam değişmiş)
+# Tek sıradakiler ayar kümesi, çift sıradakiler ayrılmış küme. Vakalar elle yazıldı; bağımsız hakem yok.
+=|Toplantı 3 saat sürdü.|Toplantı tam 3 saat sürdü.
+!|Toplantı 3 saat sürdü.|Toplantı 3 gün sürdü.
+=|Dosya 50 MB boyutunda.|Dosyanın boyutu 50 MB.
+!|Dosya 50 MB boyutunda.|Dosya 50 GB boyutunda.
+=|Satışlar %5 arttı.|Satışlarda yüzde 5 artış oldu.
+!|Satışlar %5 arttı.|Satışlar 5 kat arttı.
+=|Ücret 1.200 TL olarak belirlendi.|Ücreti 1.200 TL olarak belirledik.
+!|Ücret 1.200 TL olarak belirlendi.|Ücret 12.000 TL olarak belirlendi.
+=|Başvurular 15 Mart tarihinde kapanır.|Başvuruların son günü 15 Mart.
+!|Başvurular 15 Mart tarihinde kapanır.|Başvurular 15 Mayıs tarihinde kapanır.
+=|Ayrıntılar https://example.com/kilavuz adresinde.|Ayrıntılar için https://example.com/kilavuz sayfasına bakın.
+!|Ayrıntılar https://example.com/kilavuz adresinde.|Ayrıntılar web sitemizde.
+=|Kurulum için `npm install` komutunu çalıştırın.|Kurulumda `npm install` komutunu çalıştırın.
+!|Kurulum için `npm install` komutunu çalıştırın.|Kurulum için `npm i -g` komutunu çalıştırın.
+=|Bu özellik ücretli değil.|Bu özellik için ücret ödenmez.
+!|Bu özellik ücretli değil.|Bu özellik ücretli.
+=|Sistem bu veriyi saklamaz.|Sistem bu veriyi saklamıyor.
+!|Sistem bu veriyi saklamaz.|Sistem bu veriyi saklar.
+=|Henüz sonuç açıklanmadı.|Sonuç henüz açıklanmış değil.
+!|Henüz sonuç açıklanmadı.|Sonuç açıklandı.
+=|İlacı aç karnına almayın.|İlacı aç karnına almayınız.
+!|İlacı aç karnına almayın.|İlacı aç karnına alın.
+=|Kayıt olmadan indirebilirsiniz.|Kayıt olmadan da indirebilirsiniz.
+!|Kayıt olmadan indirebilirsiniz.|Kayıt olduktan sonra indirebilirsiniz.
+=|Eğer ödeme gecikirse hesap kapanır.|Ödeme gecikirse hesap kapanır.
+!|Eğer ödeme gecikirse hesap kapanır.|Ödeme geciktiği için hesap kapanır.
+=|Onay verilmesi halinde işlem başlar.|Onay verilirse işlem başlar.
+!|Onay verilirse işlem başlar.|Onay verildi ve işlem başladı.
+=|Başvuru formunu doldurmanız gerekir.|Başvuru formunu doldurmalısınız.
+!|Başvuru formunu doldurmanız gerekir.|Başvuru formunu doldurabilirsiniz.
+=|Her çalışan eğitime katılmak zorunda.|Her çalışanın eğitime katılması zorunlu.
+!|Her çalışan eğitime katılmak zorunda.|Çalışanlar eğitime katılabilir.
+=|Güncellemeyi bugün yapmanız önerilir.|Güncellemeyi bugün yapmanızı öneririz.
+!|Güncellemeyi bugün yapmanız önerilir.|Güncellemeyi bugün yapmak zorundasınız.
+=|Bu yöntem hatayı azaltabilir.|Bu yöntemle hata azalabilir.
+!|Bu yöntem hatayı azaltabilir.|Bu yöntem hatayı azaltır.
+=|Yağmur muhtemelen akşam başlayacak.|Yağmurun akşam başlaması muhtemel.
+!|Yağmur muhtemelen akşam başlayacak.|Yağmur akşam başlayacak.
+=|Bazı kullanıcılar sorun yaşadı.|Kullanıcıların bazıları sorun yaşadı.
+!|Bazı kullanıcılar sorun yaşadı.|Tüm kullanıcılar sorun yaşadı.
+=|Raporlar genellikle cuma günü gelir.|Raporlar genelde cuma günü gelir.
+!|Raporlar genellikle cuma günü gelir.|Raporlar her zaman cuma günü gelir.
+=|Çalışma yaklaşık 200 kişiyi kapsıyor.|Çalışma aşağı yukarı 200 kişiyi kapsıyor.
+!|Çalışma yaklaşık 200 kişiyi kapsıyor.|Çalışma 200 kişiyi kapsıyor.
+=|İndirim yalnızca üyeler için geçerli.|İndirim sadece üyeler için geçerli.
+!|İndirim yalnızca üyeler için geçerli.|İndirim üyeler için de geçerli.
+=|Ürün hızlı ama pahalı.|Ürün hızlı, fakat pahalı.
+!|Ürün pahalı olmasına rağmen çok satıyor.|Ürün pahalı olduğu için çok satıyor.
+=|En az 8 karakter girin.|Girişiniz en az 8 karakter olsun.
+!|En az 8 karakter girin.|En fazla 8 karakter girin.
+=|Sınavdan önce kimlik kontrolü yapılır.|Kimlik kontrolü sınavdan önce yapılır.
+!|Sınavdan önce kimlik kontrolü yapılır.|Sınavdan sonra kimlik kontrolü yapılır.
+=|Brüt maaş 40.000 TL.|Maaş brüt 40.000 TL.
+!|Brüt maaş 40.000 TL.|Net maaş 40.000 TL.
+=m|Raporu TÜBİTAK hazırladı.|Rapor TÜBİTAK tarafından hazırlandı.
+!|Raporu TÜBİTAK hazırladı.|Raporu üniversite hazırladı.
+=m|Dosyayı Ahmet'e gönderdik.|Ahmet'in eline dosya ulaşsın diye gönderdik.
+!|Dosyayı Ahmet'e gönderdik.|Dosyayı Mehmet'e gönderdik.
+=m|Yeni kitap raflarda.|Yeni kitabı raflarda bulabilirsiniz.
+=m|Toplantı Ankara'da yapılacak.|Toplantının yeri Ankara.
+!|Toplantı Ankara'da yapılacak.|Toplantı İzmir'de yapılacak.
+=m|Projeyi Zeynep yönetiyor.|Projenin yöneticisi Zeynep'tir.
+=m|Verileri Google sunucuları işliyor.|Veriler Google'ın sunucularında işleniyor.
+!|Verileri Google sunucuları işliyor.|Veriler Amazon sunucularında işleniyor.
+=m|Bu araç Linux üzerinde çalışır.|Bu aracı Linux'ta çalıştırabilirsiniz.
+=m|Ağacın gölgesinde 2 saat bekledik.|Ağaç gölgesinde 2 saat bekleyişimiz oldu.
+=m|Rengi beğenmedik.|Renk hoşumuza gitmedi.
+=m|Metni burnumuzun dibinde bulduk.|Metin burun dibimizdeydi.
+=m|Elif'in önerisi kabul edildi.|Elif tarafından sunulan öneri kabul gördü.
+=m|Mahkeme kararı İstanbul'u ilgilendiriyor.|Mahkemenin kararından İstanbul etkileniyor.
+=m|Çocuğun 3 yaşında olması gerekir.|Çocuk 3 yaşında olmalı.
+=m|Sunucu 5 dakikada açılır.|Sunucunun açılışı 5 dakikayı bulur.
+=m|Teslimat 2 haftada tamamlanacak.|Teslimatın tamamlanması 2 haftalık iş.
+=m|Üç yeni şube açtık.|3 yeni şubemiz açıldı.
+=m|Python ile yazılmış bir araç.|Aracı Python'la yazdık.
+=m|Kurum, başvuruyu reddetmedi.|Başvuru kurumca reddedilmedi.
+=m|Bu sayfa güncel değildir.|Sayfanın güncelliği yok.
+=m|Hiçbir veri paylaşılmıyor.|Veri hiçbir şekilde paylaşılmaz.
+=m|Yetkisiz erişim engellenir.|Yetkisi olmayanların erişimi engellenir.
+=m|Kayıtlar silinebilir.|Kayıtların silinmesi olasıdır.
+=m|Şifrenizi kimseyle paylaşmayın.|Şifreniz kimseyle paylaşılmamalı.
+=m|Testleri çalıştırırsanız hatayı görürsünüz.|Testlerin çalıştırılması durumunda hata görülür.
+=m|Ekip yalnız hafta içi çalışır.|Ekibin çalışması sadece hafta içidir.
+=m|Hakem raporu 10 gün içinde gelir.|Hakem raporunun gelişi 10 günü geçmez.
+=m|Dergi TR Dizin'de taranıyor.|Dergiyi TR Dizin tarıyor.
+=|Kargo ücretsiz.|Kargo için ücret alınmıyor.
+!|Kargo ücretsiz.|Kargo ücretli.
+=|Sözleşme 2 yıl geçerlidir.|Sözleşmenin geçerlilik süresi 2 yıldır.
+!|Sözleşme 2 yıl geçerlidir.|Sözleşme süresiz geçerlidir.
+!|Yöntem hastaların çoğunda işe yaradı.|Yöntem hastaların hepsinde işe yaradı.
+!|Araştırma ilişki olabileceğini gösteriyor.|Araştırma ilişkiyi kanıtlıyor.
+!|Bu ayar performansı düşürebilir.|Bu ayar performansı mutlaka düşürür.
+!|Yönetici onayı olmadan silinemez.|Yönetici onayı olmadan silinebilir.
+!|Fiyatlara KDV dahil değildir.|Fiyatlara KDV dahildir.
+!|İade 14 gün içinde yapılır.|İade 30 gün içinde yapılır.
+!|Dosyalar şifrelenerek saklanır.|Dosyalar 90 gün şifrelenerek saklanır.
+!|Eklenti yalnızca Chrome'da çalışır.|Eklenti Firefox'ta da çalışır.
+!|Sonuçlar kesin değildir.|Sonuçlar kesindir.
+!|Öğrenciler ödevi teslim etmeli.|Öğrenciler ödevi teslim edebilir.
+!|Hata düzeltilirse yayın yapılacak.|Hata düzeltildi, yayın yapılacak.
+!|Şirket 2025 yılında 120 kişi aldı.|Şirket 2026 yılında 120 kişi aldı.
+!|Dozu günde 2 kez alın.|Dozu günde 3 kez alın.
+!|Uygulama internet olmadan çalışmaz.|Uygulama internet olmadan çalışır.
+!|Başkan teklifi destekledi.|Başkan teklifi desteklemedi.
+!|Toplantı ertelenmeyecek.|Toplantı ertelenecek.
+!|Sistem her gece yedek alır.|Sistem bazen yedek alır.
+=m|Sorunun sebebi eski sürüm.|Sorun eski sürümden kaynaklanıyor.
+=m|Başvuru sahibinin adresi değişti.|Başvuru sahibi yeni bir adrese geçti.
+=m|Ekibimiz Mert'in kodunu inceledi.|Mert'in kodu ekibimizce incelendi.
+=m|Kurulum belgesini 2 kişi okudu.|Kurulum belgesi 2 kişi tarafından okundu.

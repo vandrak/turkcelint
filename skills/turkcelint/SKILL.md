@@ -1,0 +1,47 @@
+---
+name: turkcelint
+description: Türkçe metni sadeleştirip doğallaştırır, sonra sayı, tarih, olumsuzluk, koşul, zorunluluk ve kesinlik gibi anlam taşıyan öğelerin korunduğunu bir betikle denetler. Kullanıcı "metni düzelt", "sadeleştir", "doğal Türkçe yap", "çeviri kokuyor", "anlamı bozmadan yeniden yaz" dediğinde veya Türkçe bir metnin yeniden yazımını istediğinde kullan.
+license: MIT
+---
+
+# turkcelint
+
+Türkçe metni yeniden yaz, sonra neyin değiştiğini ölç.
+
+## Akış
+
+1. Kaynak metni olduğu gibi geçici bir dosyaya kaydet (UTF-8).
+2. Aşağıdaki kurallarla yeniden yaz, sonucu ikinci bir dosyaya kaydet.
+3. Bu skill'in klasöründeki betiği çalıştır:
+   `python scripts/kilit.py kaynak.txt cikti.txt --json`
+   (`python` yoksa `python3` veya Windows'ta `py -3`.)
+4. Çıkış kodu 1 ise `farklar` listesindeki her farkı incele ve metni onar. En fazla 2 onarım dene.
+5. Kalan fark varsa metni teslim ederken farkları ve nedenlerini kullanıcıya açıkça yaz.
+6. `uyarılar` tek başına onarım gerektirmez; anlam kaybı var mı diye bir kez bak.
+
+Betik çalıştırılamıyorsa "anlam kilidi çalışmadı" de. Denetlenmiş gibi davranma.
+
+Farkı gizlemek için metne yapay sözcük ekleme. Kullanıcının istediği bir değişiklikten doğan fark onarılmaz, bildirilir.
+
+## Yazım kuralları
+
+**Dokunma:** sayı ve birimler, tarihler, adlar, bağlantılar, kod, alıntılar, hukuki ve teknik terimler.
+
+**Anlam gücünü koru:** "olabilir" "olur" olmaz. "Gerekir" "önerilir" olmaz. "Çoğu" "hepsi" olmaz.
+
+**Sadeleştir:**
+- Cümle başına tek fikir. Uzun ortaç zincirini iki cümleye böl.
+- Ad öbeği yerine fiil: "kontrol işlemini gerçekleştirmek" → "denetlemek".
+- Özne belliyse edilgen yerine etken: "tarafımızca incelenmiştir" → "inceledik".
+- Dolguyu at: "bu noktada", "söz konusu", "ifade etmek gerekir ki".
+- Gereksiz "bir", "bu", "onun" gibi zamir ve belirteçleri çıkar.
+
+**Çeviri kalıplarını düzelt:** "bir fark yaratmak" yerine "etkilemek". "X'e sahiptir" yerine "X'i var". "Aynı zamanda" yığınını azalt.
+
+**Yapay metin alışkanlıklarını at:** boş giriş ve kapanış cümleleri, her paragrafta üçlü sıralama, abartılı sıfatlar.
+
+Metnin tonunu koru: resmi metin resmi, sohbet metni sohbet kalır.
+
+## Sınır
+
+Betik sözcük ve ek düzeyinde bakar. Özne-nesne yer değişimini ve etken-edilgen kaymasını güvenilir yakalayamaz. "Fark yok" sonucu "anlam aynı" demek değildir; bu ikisini kendin de oku.
