@@ -1,3 +1,5 @@
+<img src="docs/img/logo.svg" width="96" alt="turkcelint logo">
+
 # turkcelint
 
 **Türkçe metinleri düzeltirken neyin değiştiğini kural tabanlı olarak denetleyen ajan skill'i ve Python CLI.**
@@ -6,6 +8,8 @@
 [English](README.en.md)
 
 `turkcelint`, yapay zekâ ile yeniden yazılan Türkçe metinlerdeki sayı, birim, tarih, URL, kod, özel ad, olumsuzluk, koşul, zorunluluk ve mantık bağlacı değişikliklerini karşılaştırır. Bir "AI dedektörü atlatma" (humanizer) aracı değildir. Yalnız Python standart kütüphanesini kullanır, ağ veya model çağrısı yapmaz. JSON ve çıkış kodu (`0` fark yok, `1` fark var) üretir; skill bu sonuçla ajana en fazla 2 onarım denemesi yaptırır.
+
+![Örnek: 15 gün 5 güne dönünce anlam kilidi 5 fark bildirir](docs/img/overview.svg)
 
 ## Kurulum
 

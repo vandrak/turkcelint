@@ -1,3 +1,5 @@
+<img src="docs/img/logo.svg" width="96" alt="turkcelint logo">
+
 # turkcelint
 
 **A zero-dependency Python CLI and AI agent skill that audits Turkish text edits for semantic drift** (numbers, units, dates, negation, modality and logic connectors).
@@ -5,6 +7,8 @@
 [Türkçe](README.md)
 
 An AI "fixing" a text can turn "may" into "will", drop a negation or change a number. `turkcelint` compares source and output and reports those differences. No model calls, no network, Python standard library only.
+
+![Example: the meaning lock reports 5 changes between a Turkish source and its rewrite](docs/img/overview.svg)
 
 ## Install
 

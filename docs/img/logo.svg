@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="turkcelint logo">
+<title>turkcelint logo</title>
+<rect width="256" height="256" rx="48" fill="#0d1117"/>
+<path d="M88 112V84a40 40 0 0 1 80 0v28" stroke="#e6edf3" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="108" width="144" height="108" rx="20" fill="#3fb950" />
+<path d="M96 162l24 24 44-48" stroke="#0d1117" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

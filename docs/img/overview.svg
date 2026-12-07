@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="turkcelint: kaynak ve yeniden yazım karşılaştırması, 5 anlam farkı">
+<title>turkcelint: kaynak ve yeniden yazım karşılaştırması, 5 anlam farkı</title>
+<rect width="1000" height="610" rx="16" fill="#0d1117"/>
+<text x="40" y="50" font-size="28" fill="#e6edf3" text-anchor="start" font-weight="700" xml:space="preserve">Anlam kilidi: yeniden yazımda ne değişti?</text>
+<text x="40" y="78" font-size="16" fill="#8b949e" text-anchor="start" font-weight="400" xml:space="preserve">Meaning lock: what changed in the rewrite?</text>
+<rect x="40" y="100" width="920" height="72" rx="8" fill="#161b22" />
+<rect x="40" y="100" width="5" height="72" rx="2" fill="#58a6ff" />
+<text x="64" y="127" font-size="13" fill="#58a6ff" text-anchor="start" font-weight="600" xml:space="preserve">Kaynak / Source</text>
+<text x="64" y="154" font-size="19" fill="#e6edf3" text-anchor="start" font-weight="400" xml:space="preserve">Başvurular 15 gün içinde yapılmalıdır. Belge yoksa kayıt açılmaz.</text>
+<rect x="40" y="184" width="920" height="72" rx="8" fill="#161b22" />
+<rect x="40" y="184" width="5" height="72" rx="2" fill="#d29922" />
+<text x="64" y="211" font-size="13" fill="#d29922" text-anchor="start" font-weight="600" xml:space="preserve">Yeniden yazım / Rewrite</text>
+<text x="64" y="238" font-size="19" fill="#e6edf3" text-anchor="start" font-weight="400" xml:space="preserve">Başvurular 5 gün içinde yapılabilir. Belge varsa kayıt açılır.</text>
+<rect x="40" y="276" width="920" height="220" rx="8" fill="#161b22" />
+<text x="64" y="308" font-size="15" fill="#8b949e" text-anchor="start" font-weight="400" xml:space="preserve" font-family="Consolas,Menlo,monospace">$ python kilit.py kaynak.txt cikti.txt</text>
+<text x="64" y="340" font-size="17" fill="#f85149" text-anchor="start" font-weight="700" xml:space="preserve" font-family="Consolas,Menlo,monospace">Anlam kilidi: 5 fark</text>
+<text x="64" y="368" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="400" xml:space="preserve" font-family="Consolas,Menlo,monospace">sayı/birim:  15 gün → 5 gün</text>
+<text x="64" y="394" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="400" xml:space="preserve" font-family="Consolas,Menlo,monospace">olumsuzluk:  yoksa, açılmaz → (yok)</text>
+<text x="64" y="420" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="400" xml:space="preserve" font-family="Consolas,Menlo,monospace">koşul:       (yok) → varsa</text>
+<text x="64" y="446" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="400" xml:space="preserve" font-family="Consolas,Menlo,monospace">zorunluluk:  yapılmalıdır → (yok)</text>
+<text x="64" y="472" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="400" xml:space="preserve" font-family="Consolas,Menlo,monospace">olasılık:    (yok) → yapılabilir</text>
+<text x="936" y="308" font-size="18" fill="#f85149" text-anchor="end" font-weight="700" xml:space="preserve" font-family="Consolas,Menlo,monospace">exit 1</text>
+<rect x="40" y="516" width="294" height="64" rx="8" fill="none" stroke="#3fb950"/>
+<text x="187" y="543" font-size="17" fill="#3fb950" text-anchor="middle" font-weight="700" xml:space="preserve">exit 0</text>
+<text x="187" y="566" font-size="13" fill="#8b949e" text-anchor="middle" font-weight="400" xml:space="preserve">denetlenen öğede fark yok</text>
+<rect x="353" y="516" width="294" height="64" rx="8" fill="none" stroke="#f85149"/>
+<text x="500" y="543" font-size="17" fill="#f85149" text-anchor="middle" font-weight="700" xml:space="preserve">exit 1</text>
+<text x="500" y="566" font-size="13" fill="#8b949e" text-anchor="middle" font-weight="400" xml:space="preserve">ajan onarır, en çok 2 deneme</text>
+<rect x="666" y="516" width="294" height="64" rx="8" fill="none" stroke="#58a6ff"/>
+<text x="813" y="543" font-size="17" fill="#58a6ff" text-anchor="middle" font-weight="700" xml:space="preserve">Yerel / Local</text>
+<text x="813" y="566" font-size="13" fill="#8b949e" text-anchor="middle" font-weight="400" xml:space="preserve">stdlib, ağ ve model yok</text>
+</svg>
