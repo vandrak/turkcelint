@@ -12,31 +12,48 @@ An AI "fixing" a text can turn "may" into "will", drop a negation or change a nu
 
 ## Install
 
-### Claude Code plugin (recommended)
+turkcelint is an [Agent Skills](https://agentskills.io/specification) skill (`skills/turkcelint/SKILL.md`) plus a single-file Python script. It works in any agent that reads SKILL.md; the script needs only Python 3.
 
-```text
-/plugin install turkcelint --marketplace vandrak/turkcelint
-```
-
-Answer `y` to add the marketplace, then pick a scope. The script needs Python 3 and nothing else.
-
-### Manual install
-
-Copy `skills/turkcelint` into your agent's skill folder:
+### Quick install (most agents)
 
 ```bash
 git clone https://github.com/vandrak/turkcelint
-cp -r turkcelint/skills/turkcelint ~/.claude/skills/    # Claude Code
-cp -r turkcelint/skills/turkcelint ~/.agents/skills/    # agents reading ~/.agents/skills (e.g. Codex)
+cd turkcelint
+python kur.py                 # dry run: shows what it would do
+python kur.py --yaz           # copies to ~/.agents/skills/turkcelint
+python kur.py --hepsi --yaz   # every agent skills folder found on this machine
 ```
+
+`~/.agents/skills` is the shared path. An existing copy is moved to `~/.turkcelint-yedek/` first.
+
+### Per agent
+
+| Agent | Install | Status |
+|---|---|---|
+| Claude Code | `/plugin marketplace add vandrak/turkcelint`, then `/plugin install turkcelint@turkcelint` | tested |
+| Codex CLI | `python kur.py --yaz` (`~/.agents/skills`) | per docs, untested |
+| Gemini CLI | `gemini extensions install https://github.com/vandrak/turkcelint` or `python kur.py --yaz` | per docs, untested |
+| Antigravity (agy) | `python kur.py --hedef antigravity --yaz` | per docs, untested |
+| OpenCode | `python kur.py --yaz` | per docs, untested |
+| Hermes Agent | `python kur.py --hedef hermes --yaz` | per docs, untested |
+| Cursor, Amp, Goose, Qwen Code, Factory Droid, Windsurf/Devin, Roo, Kilo | `python kur.py --yaz` | per docs, untested |
+| GitHub Copilot | `python kur.py --hedef copilot --yaz` | per docs, untested |
+| Cline | `python kur.py --hedef cline --yaz` | per docs, untested |
+| Kiro | `python kur.py --hedef kiro --yaz` (Kiro CLI 3.7.1+ also reads `~/.agents/skills`) | per docs, untested |
+| Aider and agents without skills | CLI + one line in your instructions file | manual |
+
+"Per docs" rows are based on each agent's December 2026 documentation and were not run in those agents for this release. Please open an issue if something breaks.
 
 ## CLI
 
 ```bash
-python skills/turkcelint/scripts/kilit.py source.txt output.txt --json
+python skills/turkcelint/scripts/turkcelint.py source.txt output.txt --json
+# or as an installed command
+pipx install git+https://github.com/vandrak/turkcelint
+uvx --from git+https://github.com/vandrak/turkcelint turkcelint source.txt output.txt
 ```
 
-Use `python3` if `python` is not available.
+Use `python3` if `python` is not available. For an agent without skill support, add to `AGENTS.md` / `CONVENTIONS.md`: "after rewriting Turkish text, run `turkcelint source.txt output.txt --json` and fix any reported difference".
 
 Exit codes: `0` no difference, `1` difference found, `2` usage or read error. Messages are in Turkish.
 
@@ -71,6 +88,8 @@ On the held-out split of 110 hand-written sentence pairs: 3/30 false alarms and 
 ## Credits
 
 Inspired by [yomiyasu](https://github.com/nanaism/yomiyasu), a Japanese writing skill. Independent project, not an official port; no code or text was copied.
+
+The punctuation and "don't create a new tic while fixing" rules added in 0.3 are inspired by ideas (not text) from these MIT-licensed Turkish writing skills: [turkce-humanizer](https://github.com/bushrabeg/turkce-humanizer), [turkish-anti-ai-skill](https://github.com/yucezerey/turkish-anti-ai-skill), [turkish-native](https://github.com/oguzhankayan/turkish-native), [turkish-humanify](https://github.com/durmazoguzhan/turkish-humanify). They make text read naturally; turkcelint checks that doing so did not change the meaning. They work well together.
 
 ## License
 

@@ -1,6 +1,6 @@
 {
   "name": "turkcelint",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Türkçe metin düzeltmelerinde sayı, tarih, olumsuzluk, koşul ve kesinlik kaymasını denetleyen skill ve Python CLI.",
   "author": {
     "name": "vandrak",

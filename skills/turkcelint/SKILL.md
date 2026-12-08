@@ -13,8 +13,9 @@ Türkçe metni yeniden yaz, sonra neyin değiştiğini ölç.
 1. Kaynak metni olduğu gibi geçici bir dosyaya kaydet (UTF-8).
 2. Aşağıdaki kurallarla yeniden yaz, sonucu ikinci bir dosyaya kaydet.
 3. Bu skill'in klasöründeki betiği çalıştır:
-   `python scripts/kilit.py kaynak.txt cikti.txt --json`
-   (`python` yoksa `python3` veya Windows'ta `py -3`.)
+   `python scripts/turkcelint.py kaynak.txt cikti.txt --json`
+   (`python` yoksa `python3` veya Windows'ta `py -3`. `turkcelint` komutu kuruluysa
+   `turkcelint kaynak.txt cikti.txt --json` de olur.)
 4. Çıkış kodu 1 ise `farklar` listesindeki her farkı incele ve metni onar. En fazla 2 onarım dene.
 5. Kalan fark varsa metni teslim ederken farkları ve nedenlerini kullanıcıya açıkça yaz.
 6. `uyarılar` tek başına onarım gerektirmez; anlam kaybı var mı diye bir kez bak.
@@ -39,6 +40,20 @@ Farkı gizlemek için metne yapay sözcük ekleme. Kullanıcının istediği bir
 **Çeviri kalıplarını düzelt:** "bir fark yaratmak" yerine "etkilemek". "X'e sahiptir" yerine "X'i var". "Aynı zamanda" yığınını azalt.
 
 **Yapay metin alışkanlıklarını at:** boş giriş ve kapanış cümleleri, her paragrafta üçlü sıralama, abartılı sıfatlar.
+
+**Noktalama:**
+- "ama", "ancak", "fakat"tan önce virgül koyma: "Plan hazırdı ancak aksadı."
+- Uzun çizgi (—) ve noktalı virgül yerine virgül kullan ya da cümleyi böl.
+
+**Onarırken yeni kalıp üretme:**
+- Silinen kalıbın yerine her cümleye "aslında", "doğrudan", "ciddi ölçüde" gibi aynı zarfı koyma. Çoğu zaman zarfı atıp fiili yalnız bırakmak yeter.
+- "Sadece X değil, aynı zamanda Y"yi "X ile değil, Y ile" diye yeniden kurma. Olumsuz yarıyı at, ne olduğunu söyle.
+- Bir adın önüne ikiden fazla ortaç yığma; okur yükleme varmadan çok şey aklında tutmasın.
+
+**Aşırı düzeltme yapma:**
+- Doğal ve yerleşik kullanımlara dokunma ("Linki gönder", "Sen satışa bak").
+- Yaşayan yabancı kökenli sözcükleri (performans, sistem, detay) zorlama karşılıklarla değiştirme.
+- Kurumsal ya da teknik metne sahte samimiyet ("Kahvenizi alın") ekleme.
 
 Metnin tonunu koru: resmi metin resmi, sohbet metni sohbet kalır.
 

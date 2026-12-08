@@ -5,7 +5,7 @@ import sys
 
 KOK = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(KOK.parent / "skills" / "turkcelint" / "scripts"))
-from kilit import denetle  # noqa: E402
+from turkcelint import denetle  # noqa: E402
 
 
 def olc():

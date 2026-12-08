@@ -7,8 +7,8 @@ import unittest
 
 import olc
 
-BETIK = pathlib.Path(__file__).resolve().parents[1] / "skills" / "turkcelint" / "scripts" / "kilit.py"
-from kilit import denetle  # noqa: E402  (yolu olc ekler)
+BETIK = pathlib.Path(__file__).resolve().parents[1] / "skills" / "turkcelint" / "scripts" / "turkcelint.py"
+from turkcelint import denetle  # noqa: E402  (yolu olc ekler)
 
 
 class Kilit(unittest.TestCase):

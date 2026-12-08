@@ -13,33 +13,52 @@
 
 ## Kurulum
 
-### Claude Code eklentisi (önerilen)
+turkcelint bir [Agent Skills](https://agentskills.io/specification) skill'i (`skills/turkcelint/SKILL.md`) ile ona eşlik eden tek dosyalık bir Python betiğinden oluşur. SKILL.md okuyan her ajan ortamında çalışır; betik için Python 3 yeterli.
 
-```text
-/plugin install turkcelint --marketplace vandrak/turkcelint
-```
-
-Pazar yerini eklemek için `y`, sonra kapsamı seçin. Betik için Python 3 gerekir, başka bağımlılık yok.
-
-### Elle kurulum
-
-`skills/turkcelint` klasörünü aracınızın skill klasörüne kopyalayın:
+### Hızlı kurulum (çoğu ortam)
 
 ```bash
 git clone https://github.com/vandrak/turkcelint
-cp -r turkcelint/skills/turkcelint ~/.claude/skills/    # Claude Code
-cp -r turkcelint/skills/turkcelint ~/.agents/skills/    # ~/.agents/skills okuyan araçlar (ör. Codex)
+cd turkcelint
+python kur.py            # ne yapacağını gösterir
+python kur.py --yaz      # ~/.agents/skills/turkcelint altına kopyalar
+python kur.py --hepsi --yaz   # makinede bulunan bütün ortamların skill klasörlerine
 ```
 
-Sonra "bu metni anlamını bozmadan sadeleştir" demeniz yeterli.
+`~/.agents/skills` ortak yoldur. Eski bir kopya varsa `~/.turkcelint-yedek/` altına taşınır.
+
+### Ortamlara göre
+
+| Ortam | Kurulum | Durum |
+|---|---|---|
+| Claude Code | `/plugin marketplace add vandrak/turkcelint` sonra `/plugin install turkcelint@turkcelint` | denendi |
+| Codex CLI | `python kur.py --yaz` (`~/.agents/skills`) | belgelere göre, denenmedi |
+| Gemini CLI | `gemini extensions install https://github.com/vandrak/turkcelint` ya da `python kur.py --yaz` | belgelere göre, denenmedi |
+| Antigravity (agy) | `python kur.py --hedef antigravity --yaz` | belgelere göre, denenmedi |
+| OpenCode | `python kur.py --yaz` | belgelere göre, denenmedi |
+| Hermes Agent | `python kur.py --hedef hermes --yaz` | belgelere göre, denenmedi |
+| Cursor, Amp, Goose, Qwen Code, Factory Droid, Windsurf/Devin, Roo, Kilo | `python kur.py --yaz` | belgelere göre, denenmedi |
+| GitHub Copilot | `python kur.py --hedef copilot --yaz` | belgelere göre, denenmedi |
+| Cline | `python kur.py --hedef cline --yaz` | belgelere göre, denenmedi |
+| Kiro | `python kur.py --hedef kiro --yaz` (Kiro CLI 3.7.1+ `~/.agents/skills` da okur) | belgelere göre, denenmedi |
+| Aider ve skill okumayan araçlar | Komut satırı aracı + talimat dosyasına bir satır | elle |
+
+"Belgelere göre" satırları ortamların Aralık 2026 belgelerine dayanır; bu sürümde o ortamlarda çalıştırılmadı. Sorun görürseniz issue açın.
+
+Kurduktan sonra "bu metni anlamını bozmadan sadeleştir" demeniz yeterli.
 
 ## Komut satırı
 
+Skill olmadan da kullanılır:
+
 ```bash
-python skills/turkcelint/scripts/kilit.py kaynak.txt cikti.txt
+python skills/turkcelint/scripts/turkcelint.py kaynak.txt cikti.txt
+# ya da kurulu komut olarak
+pipx install git+https://github.com/vandrak/turkcelint
+uvx --from git+https://github.com/vandrak/turkcelint turkcelint kaynak.txt cikti.txt
 ```
 
-macOS ve Linux'ta `python` yoksa `python3` kullanın.
+macOS ve Linux'ta `python` yoksa `python3` kullanın. Skill okumayan bir ajana talimat dosyasında (`AGENTS.md`, `CONVENTIONS.md` vb.) "Türkçe metni yeniden yazdıktan sonra `turkcelint kaynak.txt cikti.txt --json` çalıştır, fark varsa onar" demek yeterli.
 
 ```text
 Anlam kilidi: 2 fark
@@ -93,6 +112,8 @@ Yalnız Python standart kütüphanesi. Harici paket, API anahtarı veya internet
 ## Teşekkür
 
 Fikir, Japonca yazım skill'i [yomiyasu](https://github.com/nanaism/yomiyasu) projesinden esinlendi. Bu proje bağımsızdır, yomiyasu'nun resmi bir sürümü değildir; oradan kod veya metin alınmadı.
+
+0.3 sürümündeki noktalama ve "onarırken yeni kalıp üretme" kuralları şu MIT lisanslı Türkçe yazım skill'lerindeki fikirlerden esinlendi (metin alınmadı): [turkce-humanizer](https://github.com/bushrabeg/turkce-humanizer), [turkish-anti-ai-skill](https://github.com/yucezerey/turkish-anti-ai-skill), [turkish-native](https://github.com/oguzhankayan/turkish-native), [turkish-humanify](https://github.com/durmazoguzhan/turkish-humanify). Bu skill'ler metni doğallaştırmaya odaklanır; turkcelint ise doğallaştırmanın anlamı bozup bozmadığını denetler. Birlikte kullanılabilirler.
 
 ## Lisans
 
