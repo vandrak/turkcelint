@@ -41,7 +41,7 @@ https://github.com/vandrak/turkcelint deposundaki turkcelint skill'ini bu makine
    Başka bir ortamdaysan depoyu geçici bir klasöre klonla ve içinde `python kur.py` çalıştır;
    ne yapacağını bana göster, onaylarsam `python kur.py --yaz` ile kur
    (Antigravity, Hermes, Copilot, Cline, Kiro için `--hedef <ad>` ekle).
-2. Doğrula: klonladığın klasörde
+2. Doğrula: depoyu henüz klonlamadıysan geçici bir klasöre klonla; o klasörde
    python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
    komutu "3 fark" yazmalı ve 1 koduyla çıkmalı. `python` yoksa `python3` ya da `py -3` dene.
 3. Neyi nereye kurduğunu bana bildir; oturumu yeniden başlatmam gerekiyorsa söyle.

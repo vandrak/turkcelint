@@ -40,7 +40,7 @@ Install the turkcelint skill from https://github.com/vandrak/turkcelint on this 
    Otherwise clone the repository to a temporary folder and run `python kur.py` inside it;
    show me what it will do, and after I approve, install with `python kur.py --yaz`
    (add `--hedef <name>` for Antigravity, Hermes, Copilot, Cline or Kiro).
-2. Verify in the cloned folder:
+2. Verify: if you have not cloned the repository yet, clone it to a temporary folder; inside it,
    python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
    should print "3 fark" and exit with code 1. Try `python3` or `py -3` if `python` is missing.
 3. Tell me what you installed where, and whether I need to restart the session.
