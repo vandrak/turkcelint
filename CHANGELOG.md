@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 0.3.2 — 2026-12-08
+
+- SKILL.md Türkçe tetiklerini `metadata: turkce-tetik` alanında taşır; turkce-tetik 0.4 ile birlikte kurulunca ek ayar gerekmeden önerilir. Alan Agent Skills standardında; öbür ajanlar yok sayar.
+- README: turkce-tetik ile birlikte ve ayrı kullanım.
+
 ## 0.3.1 — 2026-12-08
 
 - SKILL.md'deki "onarırken yeni kalıp üretme" ve "aşırı düzeltme yapma" kuralları yeni örneklerle yeniden yazıldı.

@@ -87,7 +87,7 @@ On the held-out split of 110 hand-written sentence pairs: 3/30 false alarms and 
 
 ## Related projects
 
-- [turkce-tetik](https://github.com/vandrak/turkce-tetik): a prompt hook that routes Turkish requests such as "metni sadeleştir" to this skill. Its example triggers ship with turkcelint, which helps agents whose skill matching is tuned for English pick it.
+- [turkce-tetik](https://github.com/vandrak/turkce-tetik): a prompt hook that routes Turkish requests to the matching skill. turkcelint carries its Turkish triggers in the `metadata: turkce-tetik` field of its `SKILL.md` ("metni sadeleştir", "çeviri kokuyor", "anlamı bozmadan yeniden yaz"…). Install both for the same agent and that is all: turkce-tetik suggests turkcelint for these requests, with no extra setup. Without turkce-tetik, turkcelint works the same and the agent picks it from its description. Other agents ignore the field.
 - [2gb-vram-llm-orchestrator](https://github.com/vandrak/2gb-vram-llm-orchestrator): running local models on a 2 GB VRAM GPU. turkcelint makes no model calls, so it can check text rewritten by a local model on the same machine.
 
 ## License

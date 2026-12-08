@@ -2,6 +2,8 @@
 name: turkcelint
 description: Türkçe metni sadeleştirip doğallaştırır, sonra sayı, tarih, olumsuzluk, koşul, zorunluluk ve kesinlik gibi anlam taşıyan öğelerin korunduğunu bir betikle denetler. Kullanıcı "metni düzelt", "sadeleştir", "doğal Türkçe yap", "çeviri kokuyor", "anlamı bozmadan yeniden yaz" dediğinde veya Türkçe bir metnin yeniden yazımını istediğinde kullan.
 license: MIT
+metadata:
+  turkce-tetik: "metni sadeleştir; metni düzelt; doğal türkçe yap; çeviri kokuyor; anlamı bozmadan yeniden yaz; türkçesini düzelt; metni doğallaştır"
 ---
 
 # turkcelint

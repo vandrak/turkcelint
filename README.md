@@ -111,7 +111,7 @@ Yalnız Python standart kütüphanesi. Harici paket, API anahtarı veya internet
 
 ## İlgili projeler
 
-- [turkce-tetik](https://github.com/vandrak/turkce-tetik): "metni sadeleştir", "çeviri kokuyor" gibi Türkçe istekleri bu skill'e yönlendiren istem kancası. Örnek tetik dosyasında turkcelint hazır gelir; skill açıklaması İngilizce istemlere göre yazılmış ortamlarda doğru seçilmesine yardım eder.
+- [turkce-tetik](https://github.com/vandrak/turkce-tetik): Türkçe istekleri uygun skill'e yönlendiren istem kancası. turkcelint, Türkçe tetiklerini `SKILL.md` içindeki `metadata: turkce-tetik` alanında taşır ("metni sadeleştir", "çeviri kokuyor", "anlamı bozmadan yeniden yaz"…). İkisini aynı ajana kurmanız yeterli: turkce-tetik bu isteklerde turkcelint'i önerir, ek ayar gerekmez. turkce-tetik olmadan da turkcelint aynı çalışır; ajan skill'i açıklamasından seçer. Bu alanı öbür ajanlar yok sayar.
 - [2gb-vram-llm-orchestrator](https://github.com/vandrak/2gb-vram-llm-orchestrator): 2 GB VRAM'li bir GPU'da yerel modelleri çalıştırma kurulumu. turkcelint model çağırmadığı için yerel modelle yeniden yazılan metni de aynı makinede denetler.
 
 ## Lisans
