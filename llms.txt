@@ -1,0 +1,32 @@
+# turkcelint
+
+> Türkçe metni yeniden yazan bir yapay zekâ ajanının anlamı bozup bozmadığını denetleyen Agent Skill ve Python CLI. Kaynak ve çıktı metnindeki sayı, birim, tarih, URL, kod, özel ad, olumsuzluk, koşul, zorunluluk, olasılık ve mantık bağlacı farklarını kural tabanlı olarak bulur. Bağımlılık yok (yalnız Python 3.8+ standart kütüphanesi), ağ veya model çağrısı yok. MIT lisanslı.
+
+An Agent Skill and zero-dependency Python CLI that checks whether an AI rewrite of Turkish text changed its meaning (numbers, dates, negation, conditions, obligation, certainty).
+
+## Kurulum / Install
+
+- Claude Code: `claude plugin marketplace add vandrak/turkcelint` then `claude plugin install turkcelint@turkcelint` (or in the chat: `/plugin marketplace add vandrak/turkcelint`, `/plugin install turkcelint@turkcelint`)
+- Gemini CLI: `gemini extensions install https://github.com/vandrak/turkcelint`
+- Codex, OpenCode, Cursor, Amp, Goose, Qwen Code, Factory Droid and other SKILL.md readers: `git clone https://github.com/vandrak/turkcelint && cd turkcelint && python kur.py --yaz` (copies to `~/.agents/skills/turkcelint`)
+- Antigravity / Hermes / Copilot / Cline / Kiro: `python kur.py --hedef antigravity|hermes|copilot|cline|kiro --yaz`
+- CLI only: `pipx install git+https://github.com/vandrak/turkcelint`
+
+## Kullanım / Usage
+
+- `python skills/turkcelint/scripts/turkcelint.py source.txt output.txt --json`
+- Exit code: 0 no difference, 1 differences found, 2 usage or read error.
+- JSON keys: `geçti` (bool), `farklar` (list of {tür, kaynakta, çıktıda}), `uyarılar`.
+- Demo: `python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt` reports 3 differences; `examples/cikti-dogru.txt` reports none.
+
+## Dosyalar / Files
+
+- [SKILL.md](skills/turkcelint/SKILL.md): agent instructions (rewrite rules, repair loop)
+- [turkcelint.py](skills/turkcelint/scripts/turkcelint.py): the meaning lock, single file
+- [kur.py](kur.py): installer for agent skill folders
+- [README.md](README.md) (Türkçe), [README.en.md](README.en.md) (English)
+- [AGENTS.md](AGENTS.md): notes for agents and contributors changing this repository
+
+## İlgili / Related
+
+- [turkce-tetik](https://github.com/vandrak/turkce-tetik): routes Turkish prompts to matching skills; suggests turkcelint for rewrite requests.

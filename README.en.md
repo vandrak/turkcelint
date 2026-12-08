@@ -4,11 +4,49 @@
 
 **A zero-dependency Python CLI and AI agent skill that audits Turkish text edits for semantic drift** (numbers, units, dates, negation, modality and logic connectors).
 
+[![Release](https://img.shields.io/github/v/release/vandrak/turkcelint)](https://github.com/vandrak/turkcelint/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB) ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](https://agentskills.io/specification)
+
 [Türkçe](README.md)
 
 An AI "fixing" a text can turn "may" into "will", drop a negation or change a number. `turkcelint` compares source and output and reports those differences. No model calls, no network, Python standard library only.
 
 ![Example: the meaning lock reports 5 changes between a Turkish source and its rewrite](docs/img/overview.svg)
+
+## Try it in 10 seconds
+
+```bash
+git clone https://github.com/vandrak/turkcelint && cd turkcelint
+python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
+```
+
+```text
+Anlam kilidi: 3 fark
+- olumsuzluk: kaynakta ['alınmaz', 'alınmaz'] | çıktıda ['ücretsizdir']
+- zorunluluk: kaynakta [] | çıktıda ['yapmalısınız']
+- olasılık: kaynakta ['yapılabilir'] | çıktıda []
+```
+
+The source said applications "may be made"; the rewrite says they "must be made". "Will not be considered" became "will be reviewed". The output reads fluently and reverses two rules. A correct rewrite is in `examples/cikti-dogru.txt`; the same command reports no difference for it.
+
+## Install with your AI agent
+
+Paste this into your agent (Claude Code, Codex, Gemini CLI, Cursor…) as is:
+
+```text
+Install the turkcelint skill from https://github.com/vandrak/turkcelint on this machine.
+1. If you are Claude Code, run:
+   claude plugin marketplace add vandrak/turkcelint
+   claude plugin install turkcelint@turkcelint
+   Otherwise clone the repository to a temporary folder and run `python kur.py` inside it;
+   show me what it will do, and after I approve, install with `python kur.py --yaz`
+   (add `--hedef <name>` for Antigravity, Hermes, Copilot, Cline or Kiro).
+2. Verify in the cloned folder:
+   python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
+   should print "3 fark" and exit with code 1. Try `python3` or `py -3` if `python` is missing.
+3. Tell me what you installed where, and whether I need to restart the session.
+```
+
+After that, ask for a Turkish rewrite as usual ("bu metni anlamını bozmadan sadeleştir"). Summary for agents: [llms.txt](llms.txt).
 
 ## Install
 
@@ -84,6 +122,10 @@ Swapped subject and object, active/passive shifts and antonym changes. Exit code
 
 **What are the measured error rates?**
 On the held-out split of 110 hand-written sentence pairs: 3/30 false alarms and 1/24 missed changes. Cases and rules were written in the same development pass. Long real-world texts are not benchmarked.
+
+## Contributing
+
+If you ran it on an agent marked "not tested", or the lock gave a wrong result, fill in one of the [issue forms](https://github.com/vandrak/turkcelint/issues/new/choose). For code, see [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Citation details are in [CITATION.cff](CITATION.cff).
 
 ## Related projects
 

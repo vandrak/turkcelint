@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Bu yazılımı kullanırsanız lütfen şöyle atıf yapın. / If you use this software, please cite it as below."
+title: "turkcelint: rule-based semantic drift check for Turkish text rewrites"
+type: software
+authors:
+  - alias: vandrak
+version: 0.3.2
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/vandrak/turkcelint"
+keywords:
+  - turkish
+  - nlp
+  - semantic drift
+  - agent skills
+  - text rewriting

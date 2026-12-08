@@ -1,0 +1,39 @@
+name: Yanlış sonuç / Wrong result
+description: Kilit gerçek bir anlam farkını kaçırdı ya da fark olmayan yerde fark bildirdi.
+title: "[yanlış sonuç] "
+labels: ["vaka"]
+body:
+  - type: dropdown
+    id: tur
+    attributes:
+      label: Ne oldu? / What happened?
+      options:
+        - Kaçırdı (anlam değişti, fark yok dedi) / Missed a real change
+        - Yanlış alarm (anlam aynı, fark bildirdi) / False alarm
+    validations:
+      required: true
+  - type: textarea
+    id: kaynak
+    attributes:
+      label: Kaynak metin / Source text
+      description: Kişisel veri içermeyen kısa bir parça yeterli.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: cikti
+    attributes:
+      label: Çıktı metin / Rewritten text
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: sonuc
+    attributes:
+      label: turkcelint çıktısı / turkcelint output
+      description: "`turkcelint kaynak.txt cikti.txt --json` çıktısı"
+      render: json
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Ne bekliyordunuz? / What did you expect?

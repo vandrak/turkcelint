@@ -5,11 +5,49 @@
 **Türkçe metinleri düzeltirken neyin değiştiğini kural tabanlı olarak denetleyen ajan skill'i ve Python CLI.**
 *A zero-dependency Python CLI and AI agent skill that audits Turkish text edits for semantic drift.*
 
+[![Sürüm](https://img.shields.io/github/v/release/vandrak/turkcelint?label=s%C3%BCr%C3%BCm)](https://github.com/vandrak/turkcelint/releases) [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue)](LICENSE) ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB) ![Bağımlılık yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-brightgreen) [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](https://agentskills.io/specification)
+
 [English](README.en.md)
 
 `turkcelint`, yapay zekâ ile yeniden yazılan Türkçe metinlerdeki sayı, birim, tarih, URL, kod, özel ad, olumsuzluk, koşul, zorunluluk ve mantık bağlacı değişikliklerini karşılaştırır. Bir "AI dedektörü atlatma" (humanizer) aracı değildir. Yalnız Python standart kütüphanesini kullanır, ağ veya model çağrısı yapmaz. JSON ve çıkış kodu (`0` fark yok, `1` fark var) üretir; skill bu sonuçla ajana en fazla 2 onarım denemesi yaptırır.
 
 ![Örnek: 15 gün 5 güne dönünce anlam kilidi 5 fark bildirir](docs/img/overview.svg)
+
+## 10 saniyede dene
+
+```bash
+git clone https://github.com/vandrak/turkcelint && cd turkcelint
+python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
+```
+
+```text
+Anlam kilidi: 3 fark
+- olumsuzluk: kaynakta ['alınmaz', 'alınmaz'] | çıktıda ['ücretsizdir']
+- zorunluluk: kaynakta [] | çıktıda ['yapmalısınız']
+- olasılık: kaynakta ['yapılabilir'] | çıktıda []
+```
+
+Kaynakta başvuru "yapılabilir"di, çıktıda "yapmalısınız" oldu; "değerlendirmeye alınmaz" da "incelenir"e döndü. Okuyunca akıcı görünen bu çıktı iki kuralı tersine çevirmiş. Doğru yeniden yazım `examples/cikti-dogru.txt`'te: aynı komut ona "fark yok" der.
+
+## Yapay zekâ ajanınla kur
+
+Aşağıdaki metni ajanınıza (Claude Code, Codex, Gemini CLI, Cursor…) olduğu gibi yapıştırın:
+
+```text
+https://github.com/vandrak/turkcelint deposundaki turkcelint skill'ini bu makineye kur.
+1. Claude Code'daysan şu iki komutu çalıştır:
+   claude plugin marketplace add vandrak/turkcelint
+   claude plugin install turkcelint@turkcelint
+   Başka bir ortamdaysan depoyu geçici bir klasöre klonla ve içinde `python kur.py` çalıştır;
+   ne yapacağını bana göster, onaylarsam `python kur.py --yaz` ile kur
+   (Antigravity, Hermes, Copilot, Cline, Kiro için `--hedef <ad>` ekle).
+2. Doğrula: klonladığın klasörde
+   python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
+   komutu "3 fark" yazmalı ve 1 koduyla çıkmalı. `python` yoksa `python3` ya da `py -3` dene.
+3. Neyi nereye kurduğunu bana bildir; oturumu yeniden başlatmam gerekiyorsa söyle.
+```
+
+Kurulumdan sonra "bu metni anlamını bozmadan sadeleştir" demeniz yeterli. Ajanlar için özet: [llms.txt](llms.txt).
 
 ## Kurulum
 
@@ -108,6 +146,10 @@ Elle yazılmış 110 cümle çiftinin ayrılmış kümesinde yanlış alarm 3/30
 
 **Hangi bağımlılıkları gerektirir?**
 Yalnız Python standart kütüphanesi. Harici paket, API anahtarı veya internet gerekmez.
+
+## Katkı
+
+"Denenmedi" yazan bir ortamda denediyseniz ya da kilit yanlış sonuç verdiyse [issue formlarından](https://github.com/vandrak/turkcelint/issues/new/choose) birini doldurun. Kod katkısı için [CONTRIBUTING.md](CONTRIBUTING.md) ve [AGENTS.md](AGENTS.md). Akademik çalışmada kullanırsanız atıf bilgisi [CITATION.cff](CITATION.cff)'te.
 
 ## İlgili projeler
 
