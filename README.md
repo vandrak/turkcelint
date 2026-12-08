@@ -117,4 +117,4 @@ Fikir, Japonca yazım skill'i [yomiyasu](https://github.com/nanaism/yomiyasu) pr
 
 ## Lisans
 
-MIT
+[MIT Lisansı](LICENSE) © 2026 vandrak. Kodu ticari projeler dahil özgürce kullanabilir, değiştirebilir ve dağıtabilirsiniz; telif ve lisans bildirimini korumanız yeterli. Yazılım "olduğu gibi", garantisiz sunulur.

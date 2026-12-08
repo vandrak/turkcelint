@@ -93,4 +93,4 @@ The punctuation and "don't create a new tic while fixing" rules added in 0.3 are
 
 ## License
 
-MIT
+[MIT License](LICENSE) © 2026 vandrak. You may use, modify and distribute the code, including commercially, as long as the copyright and license notice are kept. The software is provided "as is", without warranty.
