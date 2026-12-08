@@ -156,6 +156,10 @@ Yalnız Python standart kütüphanesi. Harici paket, API anahtarı veya internet
 - [turkce-tetik](https://github.com/vandrak/turkce-tetik): Türkçe istekleri uygun skill'e yönlendiren istem kancası. turkcelint, Türkçe tetiklerini `SKILL.md` içindeki `metadata: turkce-tetik` alanında taşır ("metni sadeleştir", "çeviri kokuyor", "anlamı bozmadan yeniden yaz"…). İkisini aynı ajana kurmanız yeterli: turkce-tetik bu isteklerde turkcelint'i önerir, ek ayar gerekmez. turkce-tetik olmadan da turkcelint aynı çalışır; ajan skill'i açıklamasından seçer. Bu alanı öbür ajanlar yok sayar.
 - [2gb-vram-llm-orchestrator](https://github.com/vandrak/2gb-vram-llm-orchestrator): 2 GB VRAM'li bir GPU'da yerel modelleri çalıştırma kurulumu. turkcelint model çağırmadığı için yerel modelle yeniden yazılan metni de aynı makinede denetler.
 
+## Geliştiren
+
+[Süleyman Arif Gürü](https://www.sektorpostasi.com/yazarlar/suleyman-arif-guru/), dijital pazarlama ve SEO uzmanı. Türkçe SEO, yapay zekâ araması ve ölçümleme üzerine yazılarını [Sektör Postası](https://www.sektorpostasi.com/)'nda yayımlıyor; diğer araçları için [github.com/vandrak](https://github.com/vandrak).
+
 ## Lisans
 
 [MIT Lisansı](LICENSE) © 2026 vandrak. Kodu ticari projeler dahil özgürce kullanabilir, değiştirebilir ve dağıtabilirsiniz; telif ve lisans bildirimini korumanız yeterli. Yazılım "olduğu gibi", garantisiz sunulur.
