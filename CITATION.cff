@@ -3,7 +3,10 @@ message: "Bu yazılımı kullanırsanız lütfen şöyle atıf yapın. / If you 
 title: "turkcelint: rule-based semantic drift check for Turkish text rewrites"
 type: software
 authors:
-  - alias: vandrak
+  - given-names: Süleyman Arif
+    family-names: Gürü
+    alias: vandrak
+    website: "https://www.sektorpostasi.com/yazarlar/suleyman-arif-guru/"
 version: 0.3.2
 date-released: 2026-12-08
 license: MIT

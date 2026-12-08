@@ -3,7 +3,7 @@
   "version": "0.3.2",
   "description": "Türkçe metin düzeltmelerinde sayı, tarih, olumsuzluk, koşul ve kesinlik kaymasını denetleyen skill ve Python CLI.",
   "author": {
-    "name": "vandrak",
+    "name": "Süleyman Arif Gürü (vandrak)",
     "url": "https://github.com/vandrak"
   },
   "homepage": "https://github.com/vandrak/turkcelint",
