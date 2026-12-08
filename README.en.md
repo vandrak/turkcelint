@@ -85,11 +85,10 @@ Swapped subject and object, active/passive shifts and antonym changes. Exit code
 **What are the measured error rates?**
 On the held-out split of 110 hand-written sentence pairs: 3/30 false alarms and 1/24 missed changes. Cases and rules were written in the same development pass. Long real-world texts are not benchmarked.
 
-## Credits
+## Related projects
 
-Inspired by [yomiyasu](https://github.com/nanaism/yomiyasu), a Japanese writing skill. Independent project, not an official port; no code or text was copied.
-
-The punctuation and "don't create a new tic while fixing" rules added in 0.3 are inspired by ideas (not text) from these MIT-licensed Turkish writing skills: [turkce-humanizer](https://github.com/bushrabeg/turkce-humanizer), [turkish-anti-ai-skill](https://github.com/yucezerey/turkish-anti-ai-skill), [turkish-native](https://github.com/oguzhankayan/turkish-native), [turkish-humanify](https://github.com/durmazoguzhan/turkish-humanify). They make text read naturally; turkcelint checks that doing so did not change the meaning. They work well together.
+- [turkce-tetik](https://github.com/vandrak/turkce-tetik): a prompt hook that routes Turkish requests such as "metni sadeleştir" to this skill. Its example triggers ship with turkcelint, which helps agents whose skill matching is tuned for English pick it.
+- [2gb-vram-llm-orchestrator](https://github.com/vandrak/2gb-vram-llm-orchestrator): running local models on a 2 GB VRAM GPU. turkcelint makes no model calls, so it can check text rewritten by a local model on the same machine.
 
 ## License
 

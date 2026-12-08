@@ -109,11 +109,10 @@ Elle yazılmış 110 cümle çiftinin ayrılmış kümesinde yanlış alarm 3/30
 **Hangi bağımlılıkları gerektirir?**
 Yalnız Python standart kütüphanesi. Harici paket, API anahtarı veya internet gerekmez.
 
-## Teşekkür
+## İlgili projeler
 
-Fikir, Japonca yazım skill'i [yomiyasu](https://github.com/nanaism/yomiyasu) projesinden esinlendi. Bu proje bağımsızdır, yomiyasu'nun resmi bir sürümü değildir; oradan kod veya metin alınmadı.
-
-0.3 sürümündeki noktalama ve "onarırken yeni kalıp üretme" kuralları şu MIT lisanslı Türkçe yazım skill'lerindeki fikirlerden esinlendi (metin alınmadı): [turkce-humanizer](https://github.com/bushrabeg/turkce-humanizer), [turkish-anti-ai-skill](https://github.com/yucezerey/turkish-anti-ai-skill), [turkish-native](https://github.com/oguzhankayan/turkish-native), [turkish-humanify](https://github.com/durmazoguzhan/turkish-humanify). Bu skill'ler metni doğallaştırmaya odaklanır; turkcelint ise doğallaştırmanın anlamı bozup bozmadığını denetler. Birlikte kullanılabilirler.
+- [turkce-tetik](https://github.com/vandrak/turkce-tetik): "metni sadeleştir", "çeviri kokuyor" gibi Türkçe istekleri bu skill'e yönlendiren istem kancası. Örnek tetik dosyasında turkcelint hazır gelir; skill açıklaması İngilizce istemlere göre yazılmış ortamlarda doğru seçilmesine yardım eder.
+- [2gb-vram-llm-orchestrator](https://github.com/vandrak/2gb-vram-llm-orchestrator): 2 GB VRAM'li bir GPU'da yerel modelleri çalıştırma kurulumu. turkcelint model çağırmadığı için yerel modelle yeniden yazılan metni de aynı makinede denetler.
 
 ## Lisans
 

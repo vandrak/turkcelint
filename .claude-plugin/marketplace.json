@@ -10,7 +10,7 @@
       "name": "turkcelint",
       "source": "./",
       "description": "Türkçe yeniden yazımlarda anlam kaymasını denetleyen skill.",
-      "version": "0.3.0"
+      "version": "0.3.1"
     }
   ]
 }

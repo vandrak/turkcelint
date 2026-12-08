@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 0.3.1 — 2026-12-08
+
+- SKILL.md'deki "onarırken yeni kalıp üretme" ve "aşırı düzeltme yapma" kuralları yeni örneklerle yeniden yazıldı.
+- README: lisans bölümü tam MIT bildirimi, ilgili projeler bölümü.
+
 ## 0.3.0 — 2026-12-08
 
 - Yalnız Claude Code değil, SKILL.md okuyan bütün ajan ortamları için: `kur.py` skill'i ortak `~/.agents/skills` yoluna (Codex, Gemini CLI, OpenCode, Cursor, Amp, Goose, Qwen Code, Factory Droid, Windsurf/Devin, Roo, Kilo, Kiro CLI) ya da ortama özgü klasöre (Hermes, Copilot, Cline, Antigravity, Kiro) kopyalar. Varsayılan kuru çalışmadır; eski kopya skill klasörünün dışına yedeklenir.

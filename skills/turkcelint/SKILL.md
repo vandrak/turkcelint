@@ -46,14 +46,14 @@ Farkı gizlemek için metne yapay sözcük ekleme. Kullanıcının istediği bir
 - Uzun çizgi (—) ve noktalı virgül yerine virgül kullan ya da cümleyi böl.
 
 **Onarırken yeni kalıp üretme:**
-- Silinen kalıbın yerine her cümleye "aslında", "doğrudan", "ciddi ölçüde" gibi aynı zarfı koyma. Çoğu zaman zarfı atıp fiili yalnız bırakmak yeter.
-- "Sadece X değil, aynı zamanda Y"yi "X ile değil, Y ile" diye yeniden kurma. Olumsuz yarıyı at, ne olduğunu söyle.
-- Bir adın önüne ikiden fazla ortaç yığma; okur yükleme varmadan çok şey aklında tutmasın.
+- Bir kalıbı silince açılan yeri her cümlede aynı dolgu zarfıyla kapatma. Zarfa gerek yoksa fiil tek başına kalsın.
+- Karşıtlıkla kurulmuş bir yapıyı başka bir karşıtlıkla değiştirme: "X değil, Y" yerine yalnız Y'yi söyle.
+- Ortaç zincirini kısaltırken bu kez adın önüne yığma; ad öbeği uzuyorsa cümleyi ikiye böl.
 
 **Aşırı düzeltme yapma:**
-- Doğal ve yerleşik kullanımlara dokunma ("Linki gönder", "Sen satışa bak").
-- Yaşayan yabancı kökenli sözcükleri (performans, sistem, detay) zorlama karşılıklarla değiştirme.
-- Kurumsal ya da teknik metne sahte samimiyet ("Kahvenizi alın") ekleme.
+- Konuşma dilinde yerleşmiş kısa ve devrik cümleleri düzeltme ("Dosyayı at bana", "Toplantıya ben girerim").
+- Günlük dilde yaşayan yabancı kökenli sözcükleri (proje, kampanya, teknoloji) uydurma karşılıklarla değiştirme.
+- Resmi ya da teknik metne samimiyet katmak için okura seslenen klişe ("Hadi başlayalım") ekleme.
 
 Metnin tonunu koru: resmi metin resmi, sohbet metni sohbet kalır.
 
