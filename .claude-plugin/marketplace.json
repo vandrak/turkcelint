@@ -1,0 +1,16 @@
+{
+  "name": "turkcelint",
+  "description": "Türkçe yeniden yazımlarda anlam kaymasını denetleyen skill.",
+  "owner": {
+    "name": "vandrak",
+    "url": "https://github.com/vandrak"
+  },
+  "plugins": [
+    {
+      "name": "turkcelint",
+      "source": "./",
+      "description": "Türkçe yeniden yazımlarda anlam kaymasını denetleyen skill.",
+      "version": "0.2.0"
+    }
+  ]
+}

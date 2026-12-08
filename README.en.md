@@ -12,6 +12,16 @@ An AI "fixing" a text can turn "may" into "will", drop a negation or change a nu
 
 ## Install
 
+### Claude Code plugin (recommended)
+
+```text
+/plugin install turkcelint --marketplace vandrak/turkcelint
+```
+
+Answer `y` to add the marketplace, then pick a scope. The script needs Python 3 and nothing else.
+
+### Manual install
+
 Copy `skills/turkcelint` into your agent's skill folder:
 
 ```bash

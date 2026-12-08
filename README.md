@@ -13,6 +13,16 @@
 
 ## Kurulum
 
+### Claude Code eklentisi (önerilen)
+
+```text
+/plugin install turkcelint --marketplace vandrak/turkcelint
+```
+
+Pazar yerini eklemek için `y`, sonra kapsamı seçin. Betik için Python 3 gerekir, başka bağımlılık yok.
+
+### Elle kurulum
+
 `skills/turkcelint` klasörünü aracınızın skill klasörüne kopyalayın:
 
 ```bash
