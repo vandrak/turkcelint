@@ -27,3 +27,7 @@ An Agent Skill and zero-dependency Python CLI that checks whether an AI rewrite 
 - [kur.py](kur.py): installer for agent skill folders
 - [README.md](README.md) (Türkçe), [README.en.md](README.en.md) (English)
 - [AGENTS.md](AGENTS.md): notes for agents and contributors changing this repository
+
+## İlgili / Related
+
+- [turkce-tetik](https://github.com/vandrak/turkce-tetik): routes Turkish prompts to matching skills; suggests turkcelint for rewrite requests.
