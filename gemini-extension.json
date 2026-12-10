@@ -1,5 +1,5 @@
 {
   "name": "turkcelint",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Türkçe metin düzeltmelerinde sayı, tarih, olumsuzluk, koşul ve kesinlik kaymasını denetleyen skill ve Python CLI."
 }

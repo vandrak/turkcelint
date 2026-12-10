@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-label="turkcelint sample output: 5 meaning changes found in a rewrite">
+<title>turkcelint sample output: 5 meaning changes found in a rewrite</title>
+<rect width="1000" height="520" rx="16" fill="#0d1117"/>
+<text x="40" y="58" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#e6edf3">A fluent-looking rewrite with 5 meaning changes</text>
+<text x="40" y="100" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#3fb950">source.txt</text>
+<text x="40" y="126" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="16" fill="#8b949e" xml:space="preserve">Paket 500 TL&#x27;den başlar. &quot;Deneme sürümü&quot; sunuyoruz.</text>
+<text x="40" y="150" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="16" fill="#8b949e" xml:space="preserve">Onay almadan işlem başlatmayın. Cuma hariç her gün açığız.</text>
+<text x="40" y="188" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#3fb950">output.txt (rewrite)</text>
+<text x="40" y="214" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="16" fill="#e6edf3" xml:space="preserve">Paket $500&#x27;den başlar. Deneme sürümü sunuyoruz.</text>
+<text x="40" y="238" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="16" fill="#e6edf3" xml:space="preserve">Onay alınca işlem başlatın. Her gün açığız.</text>
+<rect x="24" y="272" width="952" height="224" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="44" y="306" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="16" fill="#3fb950" xml:space="preserve">$ turkcelint source.txt output.txt</text>
+<text x="44" y="334" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="15" fill="#e6edf3" xml:space="preserve">Anlam kilidi: 5 fark</text>
+<text x="44" y="358" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="15" fill="#ff7b72" xml:space="preserve">- alıntı: kaynakta [&#x27;Deneme sürümü&#x27;] | çıktıda []</text>
+<text x="44" y="382" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="15" fill="#ff7b72" xml:space="preserve">- sayı/birim: kaynakta [&#x27;500 tl&#x27;] | çıktıda [&#x27;500 usd&#x27;]</text>
+<text x="44" y="406" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="15" fill="#ff7b72" xml:space="preserve">- olumsuzluk: kaynakta [&#x27;almadan&#x27;, &#x27;başlatmayın&#x27;] | çıktıda []</text>
+<text x="44" y="430" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="15" fill="#ff7b72" xml:space="preserve">- zorunluluk: kaynakta [&#x27;başlatmayın&#x27;] | çıktıda []</text>
+<text x="44" y="454" font-family="Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="15" fill="#ff7b72" xml:space="preserve">- istisna: kaynakta [&#x27;hariç&#x27;] | çıktıda []</text>
+</svg>

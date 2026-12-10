@@ -7,8 +7,8 @@ authors:
     family-names: Gürü
     alias: vandrak
     website: "https://www.sektorpostasi.com/yazarlar/suleyman-arif-guru/"
-version: 0.3.2
-date-released: 2026-12-08
+version: 0.4.0
+date-released: 2026-12-10
 license: MIT
 repository-code: "https://github.com/vandrak/turkcelint"
 keywords:
