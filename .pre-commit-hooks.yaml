@@ -1,0 +1,7 @@
+- id: turkcelint
+  name: turkcelint anlam kilidi
+  description: Değişen Türkçe metin dosyalarını son işlemeye (HEAD) göre denetler; sayı, olumsuzluk, koşul gibi öğeler değiştiyse işlemeyi durdurur.
+  entry: turkcelint --git
+  language: python
+  types: [text]
+  files: \.(md|markdown|txt)$

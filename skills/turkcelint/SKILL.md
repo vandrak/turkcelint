@@ -3,6 +3,7 @@ name: turkcelint
 description: Türkçe metni sadeleştirip doğallaştırır, sonra sayı, tarih, olumsuzluk, koşul, zorunluluk ve kesinlik gibi anlam taşıyan öğelerin korunduğunu bir betikle denetler. Kullanıcı "metni düzelt", "sadeleştir", "doğal Türkçe yap", "çeviri kokuyor", "anlamı bozmadan yeniden yaz" dediğinde veya Türkçe bir metnin yeniden yazımını istediğinde kullan.
 license: MIT
 metadata:
+  version: "0.4.0"
   turkce-tetik: "metni sadeleştir; metni düzelt; doğal türkçe yap; çeviri kokuyor; anlamı bozmadan yeniden yaz; türkçesini düzelt; metni doğallaştır"
 ---
 
@@ -22,13 +23,15 @@ Türkçe metni yeniden yaz, sonra neyin değiştiğini ölç.
 5. Kalan fark varsa metni teslim ederken farkları ve nedenlerini kullanıcıya açıkça yaz.
 6. `uyarılar` tek başına onarım gerektirmez; anlam kaybı var mı diye bir kez bak.
 
+Birden çok dosya varsa iki dizini ver (`python scripts/turkcelint.py kaynak_dizin cikti_dizin --json`): aynı adlı `.txt` ve `.md` dosyaları çift çift denetlenir. Metin bir git deposundaysa `--git dosya.md` dosyayı son işlemedeki sürümüyle karşılaştırır.
+
 Betik çalıştırılamıyorsa "anlam kilidi çalışmadı" de. Denetlenmiş gibi davranma.
 
 Farkı gizlemek için metne yapay sözcük ekleme. Kullanıcının istediği bir değişiklikten doğan fark onarılmaz, bildirilir.
 
 ## Yazım kuralları
 
-**Dokunma:** sayı ve birimler, tarihler, adlar, bağlantılar, kod, alıntılar, hukuki ve teknik terimler.
+**Dokunma:** sayı ve birimler (para birimi simgesi ve `5 bin` / `5.000` yazımı eşdeğer sayılır), tarihler, adlar, bağlantılar, kod, tırnak içindeki alıntılar, hukuki ve teknik terimler.
 
 **Anlam gücünü koru:** "olabilir" "olur" olmaz. "Gerekir" "önerilir" olmaz. "Çoğu" "hepsi" olmaz.
 

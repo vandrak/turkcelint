@@ -15,6 +15,7 @@ An Agent Skill and zero-dependency Python CLI that checks whether an AI rewrite 
 ## Kullanım / Usage
 
 - `python skills/turkcelint/scripts/turkcelint.py source.txt output.txt --json`
+- Directories: `turkcelint source_dir output_dir` checks same-named .txt/.md files; `turkcelint --git file.md` compares a file with its HEAD version.
 - Exit code: 0 no difference, 1 differences found, 2 usage or read error.
 - JSON keys: `geçti` (bool), `farklar` (list of {tür, kaynakta, çıktıda}), `uyarılar`.
 - Demo: `python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt` reports 3 differences; `examples/cikti-dogru.txt` reports none.

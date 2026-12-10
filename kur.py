@@ -3,6 +3,7 @@
 
   python kur.py                       hedefleri ve yapılacak işi gösterir (kuru çalışma)
   python kur.py --yaz                 varsayılan hedefe (~/.agents/skills) kopyalar
+  python kur.py --hedef claude|codex|gemini|opencode|cursor|agents --yaz   (virgülle birden çok)
   python kur.py --hedef agents,hermes,copilot --yaz
   python kur.py --hepsi --yaz         makinede klasörü bulunan bütün ortamlara kopyalar
 
@@ -30,6 +31,10 @@ HEDEFLER = {
 }
 
 
+# Ortak yoldan okuyan araçların adları: --hedef codex ile --hedef agents aynı yere yazar.
+TAKMA = {ad: "agents" for ad in ("codex", "gemini", "opencode", "cursor", "amp", "goose", "qwen", "droid", "windsurf", "roo", "kilo")}
+
+
 def kopyala(hedef: pathlib.Path, yaz: bool) -> str:
     yer = hedef / "turkcelint"
     if not yaz:
@@ -47,7 +52,7 @@ def kopyala(hedef: pathlib.Path, yaz: bool) -> str:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--hedef", default="agents", help="virgülle ayrık: " + ",".join(HEDEFLER))
+    p.add_argument("--hedef", default="agents", help="virgülle ayrık: " + ",".join(HEDEFLER) + " | ortak yoldan okuyanlar: " + ",".join(TAKMA))
     p.add_argument("--hepsi", action="store_true", help="kök klasörü bu makinede bulunan bütün hedefler")
     p.add_argument("--yaz", action="store_true", help="gerçekten kopyala (yoksa yalnız gösterir)")
     a = p.parse_args(argv)
@@ -55,7 +60,7 @@ def main(argv=None) -> int:
     if a.hepsi:
         adlar = [ad for ad, yol in HEDEFLER.items() if (EV / yol).parent.exists()]
     else:
-        adlar = a.hedef.split(",")
+        adlar = list(dict.fromkeys(TAKMA.get(ad, ad) for ad in a.hedef.split(",")))
     bilinmeyen = [ad for ad in adlar if ad not in HEDEFLER]
     if bilinmeyen:
         print("Bilinmeyen hedef: " + ", ".join(bilinmeyen), file=sys.stderr)
