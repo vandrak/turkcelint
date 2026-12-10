@@ -171,6 +171,11 @@ If you tried one of the "untested" agents, or the lock gave a wrong result, fill
 
 For prompt hooks that route Turkish requests to skills, the `metadata: turkce-tetik` field in `SKILL.md` carries the Turkish trigger phrases. Agents that do not know the field ignore it.
 
+## Related projects
+
+- [turkce-tetik](https://github.com/vandrak/turkce-tetik): a prompt hook that routes Turkish requests to the matching skill. turkcelint carries its Turkish triggers in the `metadata: turkce-tetik` field of its `SKILL.md` ("metni sadeleştir", "çeviri kokuyor", "anlamı bozmadan yeniden yaz"…). Install both for the same agent and that is all: turkce-tetik suggests turkcelint for these requests, with no extra setup. Without turkce-tetik, turkcelint works the same and the agent picks it from its description. Other agents ignore the field.
+- [2gb-vram-llm-orchestrator](https://github.com/vandrak/2gb-vram-llm-orchestrator): running local models on a 2 GB VRAM GPU. turkcelint makes no model calls, so it can check text rewritten by a local model on the same machine.
+
 ## Author
 
 Built by [Süleyman Arif Gürü](https://www.sektorpostasi.com/yazarlar/suleyman-arif-guru/), a digital marketing and SEO specialist. He writes about Turkish SEO, AI search and measurement on [Sektör Postası](https://www.sektorpostasi.com/); more tools at [github.com/vandrak](https://github.com/vandrak).
