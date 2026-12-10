@@ -110,3 +110,13 @@
 =m|Başvuru sahibinin adresi değişti.|Başvuru sahibi yeni bir adrese geçti.
 =m|Ekibimiz Mert'in kodunu inceledi.|Mert'in kodu ekibimizce incelendi.
 =m|Kurulum belgesini 2 kişi okudu.|Kurulum belgesi 2 kişi tarafından okundu.
+=|Paket 500 TL'den başlar.|Paket ₺500'den başlar.
+!|Paket 500 TL'den başlar.|Paket $500'den başlar.
+=|Bütçe 5 bin dolar.|Bütçe 5.000 dolar.
+!|Bütçe 5 bin dolar.|Bütçe 5 milyon dolar.
+=|Şirket "ücretsiz deneme" sunuyor.|Şirket “ücretsiz deneme” sunuyor.
+!|Şirket "ücretsiz deneme" sunuyor.|Şirket ücretsiz bir deneme sunuyor.
+=|Onay almadan işlem başlatmayın.|Onay olmadan işleme başlamayın.
+!|Onay almadan işlem başlatın.|Onay alınca işlem başlatın.
+=|Cuma hariç her gün açığız.|Cuma dışında her gün açığız.
+!|Cuma hariç her gün açığız.|Her gün açığız.
