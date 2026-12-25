@@ -1,0 +1,20 @@
+[package]
+name = "turkcelint-rs"
+version = "0.4.0"
+edition = "2021"
+description = "Türkçe yeniden yazımda anlam kilidi (saf std Rust portu)"
+license = "MIT"
+
+[lib]
+name = "turkcelint_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "turkcelint-rs"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
