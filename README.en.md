@@ -5,7 +5,7 @@
 **An agent skill and zero-dependency Python CLI that checks whether an AI rewrite of Turkish text changed its meaning.**
 *Türkçe metni yeniden yazan yapay zekânın anlamı bozup bozmadığını denetler.*
 
-[![Release](https://img.shields.io/github/v/release/vandrak/turkcelint)](https://github.com/vandrak/turkcelint/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB) ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](https://agentskills.io/specification)
+[![Release](https://img.shields.io/github/v/release/vandrak/turkcelint)](https://github.com/vandrak/turkcelint/releases) [![Rust CI](https://github.com/vandrak/turkcelint/actions/workflows/rust.yml/badge.svg)](https://github.com/vandrak/turkcelint/actions/workflows/rust.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![Rust std-only](https://img.shields.io/badge/rust-std--only-DEA584) ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB) ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](https://agentskills.io/specification)
 
 [Türkçe](README.md)
 
@@ -129,6 +129,24 @@ python kur.py --hepsi --yaz            # every agent folder found on this machin
 | Aider and agents without skills | CLI + one line in your instructions file | manual |
 
 "Per docs" rows are based on each agent's December 2026 documentation and were not run in those agents for this release. Please open an issue if something breaks.
+
+## Rust port (`turkcelint-rs`)
+
+For environments without Python, `rust/` holds a std-only Rust port: no external crates, no network or model calls. JSON, CLI text output and exit-code (`0/1/2`) parity with the Python script is verified by `rust/tests/parite.py` (135/135 cases, 100%); lock tests run with `cargo test`.
+
+```bash
+cd rust
+cargo build --release --locked
+# Windows: target\release\turkcelint-rs.exe
+# Linux:   target/release/turkcelint-rs
+./target/release/turkcelint-rs examples/kaynak.txt examples/cikti.txt --json
+```
+
+Static binaries are downloadable from the `v0.5.0` Releases page: Windows (`+crt-static`, `x86_64-pc-windows-msvc`) and Linux (`x86_64-unknown-linux-musl`), with `SHA256SUMS.txt`.
+
+![Python vs Rust cold start](docs/img/benchmark-rust.svg)
+
+Over 30 cold runs, Python 3.14 → Rust median time was **87.6 → 8.2 ms (10.7x)**.
 
 ## Measurement
 

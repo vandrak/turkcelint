@@ -5,7 +5,7 @@
 **Türkçe metni yeniden yazan bir yapay zekânın anlamı bozup bozmadığını denetleyen ajan skill'i ve Python komut satırı aracı.**
 *A zero-dependency Python CLI and AI agent skill that audits Turkish text edits for semantic drift.*
 
-[![Sürüm](https://img.shields.io/github/v/release/vandrak/turkcelint?label=s%C3%BCr%C3%BCm)](https://github.com/vandrak/turkcelint/releases) [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue)](LICENSE) ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB) ![Bağımlılık yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-brightgreen) [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](https://agentskills.io/specification)
+[![Sürüm](https://img.shields.io/github/v/release/vandrak/turkcelint?label=s%C3%BCr%C3%BCm)](https://github.com/vandrak/turkcelint/releases) [![Rust CI](https://github.com/vandrak/turkcelint/actions/workflows/rust.yml/badge.svg)](https://github.com/vandrak/turkcelint/actions/workflows/rust.yml) [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue)](LICENSE) ![Rust std-only](https://img.shields.io/badge/rust-std--only-DEA584) ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB) ![Bağımlılık yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-brightgreen) [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](https://agentskills.io/specification)
 
 [English](README.en.md)
 
@@ -129,6 +129,24 @@ python kur.py --hepsi --yaz            # makinede bulunan bütün ortamlara
 | Aider ve skill okumayan araçlar | Komut satırı aracı + talimat dosyasına bir satır | elle |
 
 "Belgelere göre" satırları ortamların Aralık 2026 belgelerine dayanır; bu sürümde o ortamlarda çalıştırılmadı. Sorun görürseniz issue açın.
+
+## Rust portu (`turkcelint-rs`)
+
+Python kurulumu istemeyen ortamlar için `rust/` altında saf `std` Rust portu bulunur: harici crate yok, ağ/model çağrısı yok. Python betiğiyle JSON, CLI metin çıktısı ve çıkış kodu (`0/1/2`) paritesi `rust/tests/parite.py` ile doğrulanır (135/135 vaka, %100); kilit testleri `cargo test` ile çalışır.
+
+```bash
+cd rust
+cargo build --release --locked
+# Windows: target\release\turkcelint-rs.exe
+# Linux:   target/release/turkcelint-rs
+./target/release/turkcelint-rs examples/kaynak.txt examples/cikti.txt --json
+```
+
+Statik binary'ler `v0.5.0` Releases sayfasında indirilebilir: Windows (`+crt-static`, `x86_64-pc-windows-msvc`) ve Linux (`x86_64-unknown-linux-musl`), `SHA256SUMS.txt` ile birlikte.
+
+![Python vs Rust soğuk açılış](docs/img/benchmark-rust.svg)
+
+30 soğuk çalıştırmada Python 3.14 → Rust medyan süre **87,6 → 8,2 ms (10,7x)**.
 
 ## Ölçüm
 

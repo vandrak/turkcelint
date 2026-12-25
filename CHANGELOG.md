@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## [0.5.0] - 2026-12-25
+
+- `rust/` altına saf `std` Rust portu (`turkcelint-rs`) eklendi: harici crate yok, ağ/model çağrısı yok. Python betiğiyle JSON, CLI metin çıktısı ve çıkış kodu paritesi `rust/tests/parite.py` ile doğrulandı (135/135 vaka, %100).
+- `rust/Cargo.toml` sürümü `0.5.0`, `repository` alanı eklendi; `Cargo.lock` senkron.
+- 30 soğuk çalıştırmada Python 3.14 → Rust medyan süre 87,6 → 8,2 ms (10,7x). `docs/img/benchmark-rust.svg` her iki README'ye eklendi.
+- `.github/workflows/rust.yml` (Ubuntu + Windows, `cargo test`, `clippy`, `build --release`) ve `.github/workflows/release.yml` (Linux musl + Windows `+crt-static`, `--locked`, `SHA256SUMS.txt`) eklendi.
+- README (TR, EN) `Rust CI` + `Rust std-only` rozetleri ve Rust portu bölümüyle güncellendi.
+
 ## 0.4.0 — 2026-12-10
 
 - Para birimi: `₺500`, `500 TL`, `500 lira` aynı sayılır; `$` ve `€` ayrı birim olarak izlenir. `5 bin`, `1,5 milyon` ile `5.000`, `1.500.000` yazımı eşdeğerdir.

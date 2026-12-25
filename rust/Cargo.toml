@@ -1,9 +1,10 @@
 [package]
 name = "turkcelint-rs"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 description = "Türkçe yeniden yazımda anlam kilidi (saf std Rust portu)"
 license = "MIT"
+repository = "https://github.com/vandrak/turkcelint"
 
 [lib]
 name = "turkcelint_rs"
