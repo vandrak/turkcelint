@@ -2,14 +2,16 @@
 
 # turkcelint
 
-**An agent skill and zero-dependency Python CLI that checks whether an AI rewrite of Turkish text changed its meaning.**
+**An agent skill with a std-only Rust binary & zero-dependency Python CLI that checks whether an AI rewrite of Turkish text changed its meaning.**
 *Türkçe metni yeniden yazan yapay zekânın anlamı bozup bozmadığını denetler.*
 
 [![Release](https://img.shields.io/github/v/release/vandrak/turkcelint)](https://github.com/vandrak/turkcelint/releases) [![Rust CI](https://github.com/vandrak/turkcelint/actions/workflows/rust.yml/badge.svg)](https://github.com/vandrak/turkcelint/actions/workflows/rust.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![Rust std-only](https://img.shields.io/badge/rust-std--only-DEA584) ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB) ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](https://agentskills.io/specification)
 
 [Türkçe](README.md)
 
-An AI "fixing" a text can turn "may" into "will", drop a negation or change a number. `turkcelint` compares the source with the rewrite and lists those differences. It makes no model or network calls, never saves your text and uses only the Python standard library. It is not an AI-detector bypass tool.
+An AI "fixing" a text can turn "may" into "will", drop a negation or change a number. `turkcelint` compares the source with the rewrite and lists those differences. It makes no model or network calls and never saves your text.
+
+**Rust-first:** `turkcelint-rs` (`v0.5.0`) is std-only, 0 dependencies, `135/135` Python parity; cold start `87.6 -> 8.2 ms` (10.7x). The Python CLI remains as an equivalent alternative. It is not an AI-detector bypass tool.
 
 ![Example: 5 meaning changes found in a rewrite](docs/img/overview.en.svg)
 
@@ -17,7 +19,7 @@ An AI "fixing" a text can turn "may" into "will", drop a negation or change a nu
 
 ```bash
 git clone https://github.com/vandrak/turkcelint && cd turkcelint
-python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
+cargo run --quiet --manifest-path rust/Cargo.toml -- examples/kaynak.txt examples/cikti.txt
 ```
 
 ```text
@@ -28,6 +30,14 @@ Anlam kilidi: 3 fark
 ```
 
 The source said applications "may be made"; the rewrite says they "must be made". "Will not be considered" became "will be reviewed". The output reads fluently and reverses two rules. A correct rewrite is in `examples/cikti-dogru.txt`; the same command reports no difference for it.
+
+<details>
+<summary>Python alternative</summary>
+
+```bash
+python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
+```
+</details>
 
 ## What it checks
 
@@ -71,38 +81,38 @@ repos:
 
 When the content was changed on purpose the hook still reports the difference. Review it, then commit with `SKIP=turkcelint git commit`.
 
-## Install with your AI agent
+## Install (Rust-first)
 
-Paste this into your agent (Claude Code, Codex, Gemini CLI, Cursor…) as is:
+### Rust binary (primary, `turkcelint-rs` v0.5.0)
 
-```text
-Install the turkcelint skill from https://github.com/vandrak/turkcelint on this machine.
-1. If you are Claude Code, run:
-   claude plugin marketplace add vandrak/turkcelint
-   claude plugin install turkcelint@turkcelint
-   Otherwise clone the repository to a temporary folder and run `python kur.py` inside it;
-   show me what it will do, and after I approve, install with `python kur.py --hedef <name> --yaz`
-   (name: claude, codex, gemini, opencode, cursor, agents, hermes, copilot, cline, antigravity, kiro).
-2. Verify: if you have not cloned the repository yet, clone it to a temporary folder; inside it,
-   python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
-   should print "3 fark" and exit with code 1. Try `python3` or `py -3` if `python` is missing.
-3. Tell me what you installed where, and whether I need to restart the session.
+No external crates, no network/model calls; `135/135` parity with the Python script (`0/1/2` exit codes).
+
+```bash
+cd rust
+cargo build --release --locked
+# Windows: target\release\turkcelint-rs.exe
+# Linux:   target/release/turkcelint-rs
+./target/release/turkcelint-rs examples/kaynak.txt examples/cikti.txt --json
 ```
 
-After that, ask for a Turkish rewrite as usual ("bu metni anlamını bozmadan sadeleştir"). Summary for agents: [llms.txt](llms.txt).
+Static binaries are on the `v0.5.0` [Releases](https://github.com/vandrak/turkcelint/releases) page (Windows `x86_64-pc-windows-msvc`, Linux `x86_64-unknown-linux-musl`, with `SHA256SUMS.txt`).
 
-## Install
-
-turkcelint is an [Agent Skills](https://agentskills.io/specification) skill (`skills/turkcelint/SKILL.md`) plus a single-file Python script. It works in any agent that reads SKILL.md; the script needs Python 3.8 or newer. To use the script without a skill:
+### Python CLI / skill (alternative)
 
 ```bash
 pipx install git+https://github.com/vandrak/turkcelint
-uvx --from git+https://github.com/vandrak/turkcelint turkcelint source.txt output.txt
+# or
+python skills/turkcelint/scripts/turkcelint.py source.txt output.txt
 ```
 
-Use `python3` where `python` is missing. For an agent that does not read skills, one line in its instructions file (`AGENTS.md`, `CONVENTIONS.md`…) is enough: "After rewriting Turkish text, run `turkcelint source.txt output.txt --json` and repair any difference."
+Skill install (Claude Code):
 
-### By agent
+```text
+/plugin marketplace add vandrak/turkcelint
+/plugin install turkcelint@turkcelint
+```
+
+Other agents:
 
 ```bash
 git clone https://github.com/vandrak/turkcelint && cd turkcelint
@@ -130,9 +140,26 @@ python kur.py --hepsi --yaz            # every agent folder found on this machin
 
 "Per docs" rows are based on each agent's December 2026 documentation and were not run in those agents for this release. Please open an issue if something breaks.
 
-## Rust port (`turkcelint-rs`)
+### Install with your AI agent
 
-For environments without Python, `rust/` holds a std-only Rust port: no external crates, no network or model calls. JSON, CLI text output and exit-code (`0/1/2`) parity with the Python script is verified by `rust/tests/parite.py` (135/135 cases, 100%); lock tests run with `cargo test`.
+Paste this into your agent (Claude Code, Codex, Gemini CLI, Cursor…) as is:
+
+```text
+Install the turkcelint tool from https://github.com/vandrak/turkcelint on this machine (Rust-first).
+1. Rust binary (primary): clone the repo, run `cd rust && cargo build --release --locked`.
+   Binary: ./target/release/turkcelint-rs (Windows: .exe). Requires Rust ≥ 1.85.
+2. Python alternative: if Claude Code, run `claude plugin marketplace add vandrak/turkcelint` and
+   `claude plugin install turkcelint@turkcelint`; otherwise run `python kur.py`, show me what it will do,
+   and after I approve install with `python kur.py --hedef <name> --yaz` (claude,codex,gemini,opencode,cursor,agents,hermes,copilot,cline,antigravity,kiro).
+3. Verify: run `turkcelint-rs examples/kaynak.txt examples/cikti.txt` (or the python version); it should report 3 differences.
+4. Tell me what you wrote where and the paths of the backup files.
+```
+
+Summary for agents: [llms.txt](llms.txt).
+
+## Rust port (`turkcelint-rs`) — details
+
+`turkcelint-rs` (v0.5.0) is the primary runtime: std-only under `rust/`, no external crates, no network or model calls. JSON, CLI text output and exit-code (`0/1/2`) parity with the Python script is verified by `rust/tests/parite.py` (135/135 cases, 100%); lock tests run with `cargo test`.
 
 ```bash
 cd rust

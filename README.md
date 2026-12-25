@@ -2,14 +2,16 @@
 
 # turkcelint
 
-**Türkçe metni yeniden yazan bir yapay zekânın anlamı bozup bozmadığını denetleyen ajan skill'i ve Python komut satırı aracı.**
-*A zero-dependency Python CLI and AI agent skill that audits Turkish text edits for semantic drift.*
+**Türkçe metni yeniden yazan bir yapay zekânın anlamı bozup bozmadığını denetleyen ajan skill'i; std-only Rust binary & zero-dependency Python CLI.**
+*A std-only Rust binary & zero-dependency Python CLI and AI agent skill that audits Turkish text edits for semantic drift.*
 
 [![Sürüm](https://img.shields.io/github/v/release/vandrak/turkcelint?label=s%C3%BCr%C3%BCm)](https://github.com/vandrak/turkcelint/releases) [![Rust CI](https://github.com/vandrak/turkcelint/actions/workflows/rust.yml/badge.svg)](https://github.com/vandrak/turkcelint/actions/workflows/rust.yml) [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue)](LICENSE) ![Rust std-only](https://img.shields.io/badge/rust-std--only-DEA584) ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB) ![Bağımlılık yok](https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-brightgreen) [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2)](https://agentskills.io/specification)
 
 [English](README.en.md)
 
-Yapay zekâ bir metni "düzeltirken" "olabilir"i "olur"a çevirebilir, bir olumsuzluğu atabilir, rakamı değiştirebilir. `turkcelint` kaynak ile yeniden yazımı karşılaştırır ve bu farkları listeler. Model ya da ağ çağrısı yapmaz, metni kaydetmez, yalnız Python standart kütüphanesini kullanır. AI dedektörü atlatma aracı değildir.
+Yapay zekâ bir metni "düzeltirken" "olabilir"i "olur"a çevirebilir, bir olumsuzluğu atabilir, rakamı değiştirebilir. `turkcelint` kaynak ile yeniden yazımı karşılaştırır ve bu farkları listeler. Model ya da ağ çağrısı yapmaz, metni kaydetmez.
+
+**Rust-first:** `turkcelint-rs` (`v0.5.0`) std-only, 0 bağımlılık, `135/135` Python paritesi; soğuk açılış `87.6 -> 8.2 ms` (10.7x). Python CLI eşdeğer alternatif olarak kalır. AI dedektörü atlatma aracı değildir.
 
 ![Örnek: yeniden yazımda 5 anlam değişikliği bulundu](docs/img/overview.svg)
 
@@ -17,7 +19,7 @@ Yapay zekâ bir metni "düzeltirken" "olabilir"i "olur"a çevirebilir, bir olums
 
 ```bash
 git clone https://github.com/vandrak/turkcelint && cd turkcelint
-python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
+cargo run --quiet --manifest-path rust/Cargo.toml -- examples/kaynak.txt examples/cikti.txt
 ```
 
 ```text
@@ -28,6 +30,14 @@ Anlam kilidi: 3 fark
 ```
 
 Kaynakta başvuru "yapılabilir"di, çıktıda "yapmalısınız" oldu. "Değerlendirmeye alınmaz" da "incelenir"e döndü. Çıktı akıcı okunuyor ama iki kuralı tersine çevirmiş. Doğru yeniden yazım `examples/cikti-dogru.txt`'te, aynı komut ona "fark yok" der.
+
+<details>
+<summary>Python alternatifi</summary>
+
+```bash
+python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
+```
+</details>
 
 ## Ne denetler
 
@@ -71,38 +81,38 @@ repos:
 
 İçerik bilerek değiştiyse kanca fark bildirir. Bu durumda farkı gözden geçirip işlemeyi `SKIP=turkcelint git commit` ile yapabilirsiniz.
 
-## Yapay zekâ ajanınla kur
+## Kurulum (Rust-first)
 
-Aşağıdaki metni ajanınıza (Claude Code, Codex, Gemini CLI, Cursor…) olduğu gibi yapıştırın:
+### Rust binary (öncelikli, `turkcelint-rs` v0.5.0)
 
-```text
-https://github.com/vandrak/turkcelint deposundaki turkcelint skill'ini bu makineye kur.
-1. Claude Code'daysan şu iki komutu çalıştır:
-   claude plugin marketplace add vandrak/turkcelint
-   claude plugin install turkcelint@turkcelint
-   Başka bir ortamdaysan depoyu geçici bir klasöre klonla ve içinde `python kur.py` çalıştır;
-   ne yapacağını bana göster, onaylarsam `python kur.py --hedef <ad> --yaz` ile kur
-   (ad: claude, codex, gemini, opencode, cursor, agents, hermes, copilot, cline, antigravity, kiro).
-2. Doğrula: depoyu henüz klonlamadıysan geçici bir klasöre klonla; o klasörde
-   python skills/turkcelint/scripts/turkcelint.py examples/kaynak.txt examples/cikti.txt
-   komutu "3 fark" yazmalı ve 1 koduyla çıkmalı. `python` yoksa `python3` ya da `py -3` dene.
-3. Neyi nereye kurduğunu bana bildir; oturumu yeniden başlatmam gerekiyorsa söyle.
+Harici crate yok, ağ/model çağrısı yok; Python betiğiyle `135/135` parite (`0/1/2` çıkış kodu).
+
+```bash
+cd rust
+cargo build --release --locked
+# Windows: target\release\turkcelint-rs.exe
+# Linux:   target/release/turkcelint-rs
+./target/release/turkcelint-rs examples/kaynak.txt examples/cikti.txt --json
 ```
 
-Kurulumdan sonra "bu metni anlamını bozmadan sadeleştir" demeniz yeterli. Ajanlar için özet: [llms.txt](llms.txt).
+Hazır statik binary'ler `v0.5.0` [Releases](https://github.com/vandrak/turkcelint/releases) sayfasında (Windows `x86_64-pc-windows-msvc`, Linux `x86_64-unknown-linux-musl`, `SHA256SUMS.txt`).
 
-## Kurulum
-
-turkcelint bir [Agent Skills](https://agentskills.io/specification) skill'i (`skills/turkcelint/SKILL.md`) ile tek dosyalık bir Python betiğinden oluşur. SKILL.md okuyan her ajan ortamında çalışır, betik için Python 3.8 yeterli. Betiği skill olmadan kullanmak için:
+### Python CLI / skill (alternatif)
 
 ```bash
 pipx install git+https://github.com/vandrak/turkcelint
-uvx --from git+https://github.com/vandrak/turkcelint turkcelint kaynak.txt cikti.txt
+# veya
+python skills/turkcelint/scripts/turkcelint.py kaynak.txt cikti.txt
 ```
 
-macOS ve Linux'ta `python` yoksa `python3` kullanın. Skill okumayan bir ajana talimat dosyasında (`AGENTS.md`, `CONVENTIONS.md` vb.) "Türkçe metni yeniden yazdıktan sonra `turkcelint kaynak.txt cikti.txt --json` çalıştır, fark varsa onar" yazmak yeterli.
+Skill kurulumu (Claude Code):
 
-### Ortamlara göre
+```text
+/plugin marketplace add vandrak/turkcelint
+/plugin install turkcelint@turkcelint
+```
+
+Diğer ortamlar:
 
 ```bash
 git clone https://github.com/vandrak/turkcelint && cd turkcelint
@@ -130,9 +140,26 @@ python kur.py --hepsi --yaz            # makinede bulunan bütün ortamlara
 
 "Belgelere göre" satırları ortamların Aralık 2026 belgelerine dayanır; bu sürümde o ortamlarda çalıştırılmadı. Sorun görürseniz issue açın.
 
-## Rust portu (`turkcelint-rs`)
+### Yapay zekâ ajanınla kur
 
-Python kurulumu istemeyen ortamlar için `rust/` altında saf `std` Rust portu bulunur: harici crate yok, ağ/model çağrısı yok. Python betiğiyle JSON, CLI metin çıktısı ve çıkış kodu (`0/1/2`) paritesi `rust/tests/parite.py` ile doğrulanır (135/135 vaka, %100); kilit testleri `cargo test` ile çalışır.
+Aşağıdaki metni ajanınıza (Claude Code, Codex, Gemini CLI, Cursor…) olduğu gibi yapıştırın:
+
+```text
+https://github.com/vandrak/turkcelint deposundaki turkcelint aracını bu makineye kur (Rust-first).
+1. Rust binary (öncelikli): depoyu klonla, `cd rust && cargo build --release --locked` çalıştır.
+   Binary: ./target/release/turkcelint-rs (Windows: .exe). Rust ≥ 1.85 gerekir.
+2. Python alternatifi: Claude Code'daysan `claude plugin marketplace add vandrak/turkcelint` ve
+   `claude plugin install turkcelint@turkcelint`; başka ortamdaysan `python kur.py` çalıştır, onaylarsam
+   `python kur.py --hedef <ad> --yaz` ile kur (claude,codex,gemini,opencode,cursor,agents,hermes,copilot,cline,antigravity,kiro).
+3. Doğrula: `turkcelint-rs examples/kaynak.txt examples/cikti.txt` (veya python sürümü) çalıştır; 3 fark görmelisin.
+4. Neyi nereye yazdığını ve yedek dosyalarının yolunu bana bildir.
+```
+
+Ajanlar için özet: [llms.txt](llms.txt).
+
+## Rust portu (`turkcelint-rs`) — ayrıntılar
+
+`turkcelint-rs` (v0.5.0) birincil çalışma yoludur: `rust/` altında saf `std`, harici crate yok, ağ/model çağrısı yok. Python betiğiyle JSON, CLI metin çıktısı ve çıkış kodu (`0/1/2`) paritesi `rust/tests/parite.py` ile doğrulanır (135/135 vaka, %100); kilit testleri `cargo test` ile çalışır.
 
 ```bash
 cd rust
